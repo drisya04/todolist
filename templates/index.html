@@ -3,12 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do App</title>
+    <title>To Do List</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .actions a {
+            text-decoration: none;
+            margin-left: 8px;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .toggle {
+            background: #2196F3;
+        }
+
+        .delete {
+            background: #f44336;
+        }
+
+        .toggle:hover {
+            background: #1976D2;
+        }
+
+        .delete:hover {
+            background: #d32f2f;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+    </style>
 </head>
 <body>
-    <h1>My To-Do List</h1>
-    <form class="POST">
-    
+
+<div class="container">
+    <h1>📝 My To-Do List</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Enter task..." required>
+        <button type="submit">Add</button>
     </form>
+
+    <ul>
+        {% if tasks %}
+            {% for i in tasks %}
+                <li>
+                    <span class="{% if i.completed %}completed{% endif %}">
+                        {{ i.title }}
+                    </span>
+
+                    <div class="actions">
+                        <a class="toggle" href="{% url 'toggle' i.id %}">✔</a>
+                        <a class="delete" href="{% url 'delete' i.id %}">✖</a>
+                    </div>
+                </li>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No tasks yet 🚀</p>
+        {% endif %}
+    </ul>
+</div>
+
 </body>
 </html>
